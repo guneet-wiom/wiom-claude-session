@@ -1,0 +1,40 @@
+node_modules/
+*.env
+*.pem
+*.pfx
+*.p12
+credentials.json
+serviceAccountKey.json
+nul
+
+# Nested git repos (subprojects)
+autoresearch/
+imax-alerts/
+imax-alerts-cron/
+IMAX-bookings-bot/
+Marketing campaigns/
+Marketing dashboard/
+wiom-agent-registry/
+wiom-rag/
+wiom-secrets/
+wiom-secrets-mcp/
+Wiom app/
+Wiom central/
+Nishit OS/
+team-setup/
+prompt-wars-2/
+competition-alt2-taskpriority/
+wiom-ads-report/
+wiom-governance-bot/
+
+# Large/binary files
+*.png
+*.jpg
+*.jpeg
+*.docx
+*.txt
+logos/
+docs/
+personal/
+AI use in marketing/
+25 review/

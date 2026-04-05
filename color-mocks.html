@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Color Scheme Options</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0a0a; color:#fff; font-family:'Inter',system-ui,sans-serif; padding:40px; }
+  h1 { text-align:center; margin-bottom:10px; font-size:28px; }
+  .sub { text-align:center; color:rgba(255,255,255,.5); margin-bottom:40px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; margin-bottom:50px; }
+  .option { border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.15); }
+  .option-label { padding:12px 16px; background:rgba(255,255,255,.05); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center; }
+  .option-label .rec { background:#10B981; color:#fff; font-size:10px; padding:3px 8px; border-radius:99px; }
+  .mock-slide { padding:32px 28px; min-height:380px; display:flex; flex-direction:column; align-items:center; }
+  .tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:4px 12px; border-radius:99px; margin-bottom:12px; }
+  .tag-e { background:rgba(16,185,129,.15); color:#10B981; }
+  .tag-a { background:rgba(245,158,11,.15); color:#F59E0B; }
+  .mock-slide h2 { font-size:22px; font-weight:800; margin-bottom:8px; text-align:center; }
+  .mock-slide .msub { font-size:13px; opacity:.6; margin-bottom:18px; text-align:center; }
+  .mock-card { border-radius:10px; padding:14px; font-size:12px; line-height:1.6; width:100%; margin-bottom:10px; }
+  .mock-callout { border-left:3px solid #10B981; padding:10px 14px; border-radius:0 8px 8px 0; font-size:12px; line-height:1.5; width:100%; margin-top:8px; }
+
+  /* Option A: Warm Slate */
+  .slate-bg { background:#1E293B; }
+  .slate-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+  .slate-callout { background:rgba(16,185,129,.06); }
+
+  /* Option B: Light */
+  .light-bg { background:#F8FAFC; color:#1E293B; }
+  .light-bg .msub { color:#64748B; }
+  .light-bg .tag-e { background:rgba(16,185,129,.1); }
+  .light-card { background:#fff; border:1px solid #E2E8F0; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .light-callout { background:rgba(16,185,129,.05); border-left-color:#10B981; }
+  .light-callout, .light-card { color:#334155; }
+
+  /* Option C: Deep Teal */
+  .teal-bg { background:#1A3040; }
+  .teal-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+  .teal-callout { background:rgba(16,185,129,.06); }
+
+  /* Current dark for comparison */
+  .current-bg { background:#111118; }
+  .current-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .current-callout { background:rgba(16,185,129,.04); }
+
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:20px; }
+  .section-title { font-size:18px; font-weight:700; margin:40px 0 20px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,.1); }
+
+  /* Terminal mock */
+  .term { border-radius:10px; overflow:hidden; width:100%; margin-bottom:10px; }
+  .term-bar { display:flex; align-items:center; gap:6px; padding:8px 12px; font-size:11px; }
+  .term-dot { width:10px; height:10px; border-radius:50%; }
+  .term-body { padding:12px 14px; font-family:'Fira Code',monospace; font-size:11px; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<h1>Color Scheme Options</h1>
+<p class="sub">Same slide content, 3 different background treatments. Compare readability and feel.</p>
+
+<!-- CONTENT SLIDE COMPARISON -->
+<p class="section-title">Content slide (e.g. "Skill vs Subagent")</p>
+<div class="grid">
+  <!-- Option A -->
+  <div class="option">
+    <div class="option-label">A: Warm Slate (#1E293B)</div>
+    <div class="mock-slide slate-bg">
+      <div class="tag tag-e">The right tool</div>
+      <h2>Skill vs Subagent</h2>
+      <div class="msub">Both are powerful. Different jobs.</div>
+      <div class="mock-card slate-card">
+        <strong>Use a Skill when...</strong><br>
+        You want reusable instructions that run in your main conversation.<br>
+        <span style="color:#F59E0B;font-weight:600;">Think: a recipe you follow yourself</span>
+      </div>
+      <div class="mock-card slate-card">
+        <strong>Use a Subagent when...</strong><br>
+        The task would flood your conversation with noise.<br>
+        <span style="color:#10B981;font-weight:600;">Think: sending an intern to research</span>
+      </div>
+      <div class="mock-callout slate-callout"><strong>Quick test:</strong> Will it flood your conversation? Subagent. Repeatable workflow? Skill.</div>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="option">
+    <div class="option-label">B: Light (#F8FAFC)</div>
+    <div class="mock-slide light-bg">
+      <div class="tag tag-e">The right tool</div>
+      <h2>Skill vs Subagent</h2>
+      <div class="msub">Both are powerful. Different jobs.</div>
+      <div class="mock-card light-card">
+        <strong>Use a Skill when...</strong><br>
+        You want reusable instructions that run in your main conversation.<br>
+        <span style="color:#D97706;font-weight:600;">Think: a recipe you follow yourself</span>
+      </div>
+      <div class="mock-card light-card">
+        <strong>Use a Subagent when...</strong><br>
+        The task would flood your conversation with noise.<br>
+        <span style="color:#059669;font-weight:600;">Think: sending an intern to research</span>
+      </div>
+      <div class="mock-callout light-callout"><strong>Quick test:</strong> Will it flood your conversation? Subagent. Repeatable workflow? Skill.</div>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="option">
+    <div class="option-label">C: Deep Teal (#1A3040) <span class="rec">Recommended</span></div>
+    <div class="mock-slide teal-bg">
+      <div class="tag tag-e">The right tool</div>
+      <h2>Skill vs Subagent</h2>
+      <div class="msub">Both are powerful. Different jobs.</div>
+      <div class="mock-card teal-card">
+        <strong>Use a Skill when...</strong><br>
+        You want reusable instructions that run in your main conversation.<br>
+        <span style="color:#F59E0B;font-weight:600;">Think: a recipe you follow yourself</span>
+      </div>
+      <div class="mock-card teal-card">
+        <strong>Use a Subagent when...</strong><br>
+        The task would flood your conversation with noise.<br>
+        <span style="color:#10B981;font-weight:600;">Think: sending an intern to research</span>
+      </div>
+      <div class="mock-callout teal-callout"><strong>Quick test:</strong> Will it flood your conversation? Subagent. Repeatable workflow? Skill.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TERMINAL SLIDE COMPARISON -->
+<p class="section-title">Terminal/demo slide (e.g. "Create your own subagent")</p>
+<div class="grid">
+  <!-- Option A -->
+  <div class="option">
+    <div class="option-label">A: Warm Slate</div>
+    <div class="mock-slide slate-bg">
+      <div class="tag tag-e">Advanced</div>
+      <h2>Create your own subagent</h2>
+      <div class="msub">Just ask Claude in plain English</div>
+      <div class="term" style="background:#0C0C12;border:1px solid rgba(255,255,255,.1);">
+        <div class="term-bar" style="background:#18182A;"><div class="term-dot" style="background:#F43F5E;"></div><div class="term-dot" style="background:#F59E0B;"></div><div class="term-dot" style="background:#10B981;"></div><span style="color:rgba(255,255,255,.4);font-size:11px;">Claude Code</span></div>
+        <div class="term-body">
+          <div style="text-align:right;margin-bottom:6px;"><span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:10px;">Can you help me create a sub agent?</span></div>
+          <div style="color:rgba(255,255,255,.6);font-size:10px;">Sure! Give me: Name, Purpose, Scope</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="option">
+    <div class="option-label">B: Light + Dark terminal</div>
+    <div class="mock-slide light-bg">
+      <div class="tag tag-e">Advanced</div>
+      <h2>Create your own subagent</h2>
+      <div class="msub">Just ask Claude in plain English</div>
+      <div class="term" style="background:#111118;border:1px solid #E2E8F0;border-radius:10px;">
+        <div class="term-bar" style="background:#18182A;"><div class="term-dot" style="background:#F43F5E;"></div><div class="term-dot" style="background:#F59E0B;"></div><div class="term-dot" style="background:#10B981;"></div><span style="color:rgba(255,255,255,.4);font-size:11px;">Claude Code</span></div>
+        <div class="term-body" style="color:#fff;">
+          <div style="text-align:right;margin-bottom:6px;"><span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:10px;">Can you help me create a sub agent?</span></div>
+          <div style="color:rgba(255,255,255,.6);font-size:10px;">Sure! Give me: Name, Purpose, Scope</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="option">
+    <div class="option-label">C: Deep Teal <span class="rec">Recommended</span></div>
+    <div class="mock-slide teal-bg">
+      <div class="tag tag-e">Advanced</div>
+      <h2>Create your own subagent</h2>
+      <div class="msub">Just ask Claude in plain English</div>
+      <div class="term" style="background:#0C0C12;border:1px solid rgba(255,255,255,.1);">
+        <div class="term-bar" style="background:#18182A;"><div class="term-dot" style="background:#F43F5E;"></div><div class="term-dot" style="background:#F59E0B;"></div><div class="term-dot" style="background:#10B981;"></div><span style="color:rgba(255,255,255,.4);font-size:11px;">Claude Code</span></div>
+        <div class="term-body">
+          <div style="text-align:right;margin-bottom:6px;"><span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:10px;">Can you help me create a sub agent?</span></div>
+          <div style="color:rgba(255,255,255,.6);font-size:10px;">Sure! Give me: Name, Purpose, Scope</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRENT vs OPTIONS -->
+<p class="section-title">Current dark (#111118) for reference</p>
+<div class="compare">
+  <div class="option">
+    <div class="option-label">Current (dark2)</div>
+    <div class="mock-slide current-bg">
+      <div class="tag tag-e">The right tool</div>
+      <h2>Skill vs Subagent</h2>
+      <div class="msub">Both are powerful. Different jobs.</div>
+      <div class="mock-card current-card">
+        <strong>Use a Skill when...</strong><br>
+        You want reusable instructions that run in your main conversation.<br>
+        <span style="color:#F59E0B;font-weight:600;">Think: a recipe you follow yourself</span>
+      </div>
+      <div class="mock-card current-card">
+        <strong>Use a Subagent when...</strong><br>
+        The task would flood your conversation with noise.<br>
+        <span style="color:#10B981;font-weight:600;">Think: sending an intern to research</span>
+      </div>
+    </div>
+  </div>
+  <div class="option">
+    <div class="option-label">C: Deep Teal (recommended) <span class="rec">Recommended</span></div>
+    <div class="mock-slide teal-bg">
+      <div class="tag tag-e">The right tool</div>
+      <h2>Skill vs Subagent</h2>
+      <div class="msub">Both are powerful. Different jobs.</div>
+      <div class="mock-card teal-card">
+        <strong>Use a Skill when...</strong><br>
+        You want reusable instructions that run in your main conversation.<br>
+        <span style="color:#F59E0B;font-weight:600;">Think: a recipe you follow yourself</span>
+      </div>
+      <div class="mock-card teal-card">
+        <strong>Use a Subagent when...</strong><br>
+        The task would flood your conversation with noise.<br>
+        <span style="color:#10B981;font-weight:600;">Think: sending an intern to research</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 800px;
+    height: 420px;
+    font-family: 'Inter', sans-serif;
+    background: #0a1628;
+    overflow: hidden;
+  }
+
+  .card {
+    width: 800px;
+    height: 420px;
+    background: linear-gradient(145deg, #0a1628 0%, #0d1f3c 40%, #0a1628 100%);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Neon glow accents */
+  .glow-top {
+    position: absolute;
+    width: 500px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    top: -100px;
+    right: 50px;
+    z-index: 0;
+  }
+
+  .glow-bottom {
+    position: absolute;
+    width: 400px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+    bottom: -100px;
+    left: -50px;
+    z-index: 0;
+  }
+
+  /* Subtle grid lines */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+  }
+
+  /* Left section - photo */
+  .left {
+    width: 280px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding: 40px 30px;
+  }
+
+  .photo-ring {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb, #38bdf8);
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.25), 0 0 60px rgba(56, 189, 248, 0.1);
+  }
+
+  .photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0a1628;
+  }
+
+  .name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: -0.3px;
+  }
+
+  .function-tag {
+    margin-top: 10px;
+    padding: 5px 18px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Divider */
+  .divider {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.2), transparent);
+    z-index: 1;
+    margin: 50px 0;
+  }
+
+  /* Right section */
+  .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 40px 40px 35px;
+    z-index: 1;
+  }
+
+  .top-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(56, 189, 248, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .event-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #fbbf24;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+  }
+
+  .problem-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    letter-spacing: -0.1px;
+  }
+
+  /* Top accent bar */
+  .top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, #38bdf8, transparent);
+    z-index: 2;
+  }
+
+  /* Bottom accent bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, #38bdf8, transparent);
+    z-index: 2;
+  }
+
+  /* Corner accents */
+  .corner-tl {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid rgba(56, 189, 248, 0.3);
+    border-left: 2px solid rgba(56, 189, 248, 0.3);
+    z-index: 2;
+  }
+
+  .corner-br {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+    border-right: 2px solid rgba(56, 189, 248, 0.3);
+    z-index: 2;
+  }
+
+  .brand {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(56, 189, 248, 0.2);
+    letter-spacing: 3px;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow-top"></div>
+    <div class="glow-bottom"></div>
+    <div class="top-bar"></div>
+    <div class="bottom-bar"></div>
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+
+    <div class="left">
+      <div class="photo-ring">
+        <img class="photo" src="http://localhost:8765/Harmeet_Hora.jpg" alt="Harmeet Hora">
+      </div>
+      <div class="name">Harmeet Hora</div>
+      <div class="function-tag">Execution</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="right">
+      <div class="top-label">Prompt Wars 2</div>
+      <div class="event-title">Problem Statement</div>
+      <div class="problem-text">Partners hold company routers with no scalable way to verify physical possession — manual audits don't scale across hundreds of partners.</div>
+    </div>
+
+    <div class="brand">WIOM</div>
+  </div>
+</body>
+</html>
